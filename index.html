@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Junction Lab — 5D PINN Surrogate · Leran Lyu</title>
+<title>EBM PINN Lab — 5D PINN Surrogate · Leran Lyu</title>
 <meta name="description" content="Explore eight physical fields from a 5D energy-balance PINN for a silicon n⁺–n⁻–n⁺ device and compare with 12 ATLAS reference cases.">
 <script>try{var _th=localStorage.getItem('jl-theme');document.documentElement.dataset.theme=_th||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
@@ -502,14 +502,14 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
 </head>
 <body class="research">
 <header><div class="wrap nav">
-<div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#215eff"/><g stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M7 17C19 17 16 8 26 8" opacity=".65"/><path d="M7 23C24 23 16 14 33 14"/><path d="M7 29C24 29 17 20 33 20" opacity=".86"/><path d="M15 33C24 33 22 26 33 26" opacity=".55"/></g></svg>Junction Lab</div>
+<div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#215eff"/><g stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M7 17C19 17 16 8 26 8" opacity=".65"/><path d="M7 23C24 23 16 14 33 14"/><path d="M7 29C24 29 17 20 33 20" opacity=".86"/><path d="M15 33C24 33 22 26 33 26" opacity=".55"/></g></svg>EBM PINN Lab</div>
 <span class="author">Leran Lyu</span>
 <nav class="chapters">
 <button data-mode="surrogate" data-t="surrogate" aria-pressed="true"></button>
 <button data-mode="forward" data-t="forward" aria-pressed="false"></button>
 <button data-mode="inverse" data-t="inverse" aria-pressed="false"></button>
 </nav>
-<div class="action navact"><button id="theme" class="plain" aria-pressed="false"><i id="themeIcon"></i><span id="themeLabel"></span></button><button id="guide" class="plain"><i data-i="book"></i><span data-t="guide"></span></button><button id="lang" class="plain"><i data-i="globe"></i><span data-t="switch"></span></button><button id="csv" class="primary"><i data-i="download"></i><span data-t="csv"></span></button></div>
+<div class="action navact"><button id="theme" class="plain" aria-pressed="false"><i id="themeIcon"></i><span id="themeLabel"></span></button><button id="guide" class="plain"><i data-i="book"></i><span data-t="guide"></span></button><button id="lang" class="plain"><i data-i="globe"></i><span data-t="switch"></span></button></div>
 </div></header>
 <main class="wrap" id="lab">
 <div class="title">
@@ -618,7 +618,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>{let s
 function translate(){
  document.documentElement.lang=cn?'zh-CN':'en';
  all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
- syncThemeBtn();for(const id of ['guide','csv','close','lang']) $(id).setAttribute('aria-label',t(id==='lang'?'switch':id));
+ syncThemeBtn();for(const id of ['guide','close','lang']) $(id).setAttribute('aria-label',t(id==='lang'?'switch':id));
 }
 $('close').onclick=()=>$('notes').close();
 all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
@@ -1020,7 +1020,7 @@ function headings(){
  document.body.dataset.page=mode;
  const sur=$mode('surrogate'),fwd=$mode('forward'),inv=$mode('inverse');
  const title=t(sur?'ebm':fwd?'fTitle':'iTitle');
- document.title='Junction Lab — '+title+' · Leran Lyu';
+ document.title='EBM PINN Lab — '+title+' · Leran Lyu';
  document.querySelector('.headline h1').textContent=title;
  document.querySelector('.intro p').textContent=t(sur?'device':fwd?'fSub':'iSub');
  document.querySelector('.live span').textContent=t(fwd?'replay':'live');
@@ -1271,24 +1271,7 @@ $('dismiss').onclick=()=>$('zoom').close();
 $('zoom').onclose=()=>{expanded=0;$('large').replaceChildren()};
 const resize=new ResizeObserver(()=>{if(profile)paint()});
 resize.observe($('charts'));resize.observe($('zoom'));
-$('csv').onclick=()=>{
- if(quick)simulateLab();
- const names=meta.slice(1).map(m=>m[5]),heading=!comp?'prediction':isAtlas()?'ATLAS':'baseline_PINN';
- const rp=!comp?[]:pinned?pinned.params:mode==='inverse'?benchmarks[targetIndex].params:tuple;
- const info=mode==='forward'?['lbfgs_step']:mode==='inverse'?['fit_iteration','unknowns']:[];
- const extra=mode==='forward'?[forwardRuns[forwardIndex].frames[stage].step]:mode==='inverse'?[iterations.length-1,fitSets[group].map(i=>['W','eta_plus','eta_minus','V'][i]).join('+')]:[];
- const tag=extra.length?'_'+extra.join('_'):'';
- const rows=[['W_nm','eta_plus','eta_minus','bias_V',...info,...(comp?['ref_W_nm','ref_eta_plus','ref_eta_minus','ref_bias_V']:[]),'x_nm',...names.map(x=>'PINN_'+x),...(comp?[...names.map(x=>heading+'_'+x),...names.map(x=>'abs_diff_'+x)]:[])].join(',')];
- (comp||profile)[0].forEach((x,k)=>{
-   const pred=names.map((_,i)=>sample(profile[0],profile[i+1],x));
-   const ref=comp?names.map((_,i)=>comp[i+1][k]):[];
-   rows.push([...tuple,...extra,...rp,x*1e9,...pred,...ref,...ref.map((v,i)=>Math.abs(v-pred[i]))].join(','));
- });
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));
- a.download='PINN4EBM_'+mode+'_W'+(+tuple[0].toFixed(3))+'_'+heading+tag+'.csv';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
+
 $('guide').onclick=()=>{
  if(playing){stopPlay(true);forwardPanel()}
  $('notes').querySelector('article').innerHTML=cn?`
