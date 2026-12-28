@@ -1,4 +1,4 @@
-# Junction Lab — 5D PINN Surrogate
+# EBM PINN Lab — 5D PINN Surrogate
 
 Interactive demo of a 5D physics-informed neural network surrogate for energy-balance semiconductor device simulation: **[https://leranlyu.github.io/ebm-pinn-lab/](https://leranlyu.github.io/ebm-pinn-lab/)**
 
