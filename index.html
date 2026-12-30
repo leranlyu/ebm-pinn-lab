@@ -150,8 +150,7 @@ select{appearance:none;cursor:pointer;display:block;max-width:100%;height:40px;p
  .author{display:none}
 }
 @media(max-width:920px){
- .navact button#guide span,.navact button#csv span{display:none}
- .navact button#csv{width:36px}
+ .navact button#guide span{display:none}
  .bench{grid-template-columns:244px minmax(0,1fr)}
  .inputs{position:static}
  .toolbar{gap:10px}.toolbar .legend{font-size:.8rem}.toolbar button{padding:0 8px;font-size:.8rem}
@@ -179,7 +178,7 @@ select{appearance:none;cursor:pointer;display:block;max-width:100%;height:40px;p
  .field h2{font-size:1rem}
 }
 @media(max-width:715px){
- .navact button#guide,.navact button#csv{padding:0}
+ .navact button#guide{padding:0}
  .navact{gap:6px}
  #lab .title{padding:15px 0}
  .cases label{display:none}
@@ -498,6 +497,64 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
 .perf-hint{margin-top:10px}
 @media(max-width:715px){.perf-main{padding:14px 12px 10px}.perf-main .perf-head{flex-wrap:wrap}}
 
+body:not([data-page=surrogate]) :is(.tagline,.stats,.scale){display:none}
+#lab .stats{margin:0 0 16px;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:0;align-items:center;box-shadow:none;padding:13px 6px}
+#lab .stats>div{background:transparent;border:0;border-radius:0;padding:0 16px}
+#lab .stats>div+div{border-left:1px solid var(--line)}
+#lab .stats>div:first-child b{color:var(--blue)}
+.stats b,.cellError,#auditTable{font-variant-numeric:tabular-nums}
+#lab .stats b{font-size:1.28rem;letter-spacing:-.035em}
+#lab .stats span{color:var(--muted);opacity:1}
+#openAudit{gap:10px;margin:0 12px;white-space:nowrap}
+#auditDialog{width:min(96vw,970px);max-height:92dvh;color:var(--ink);padding:20px;overflow:auto}
+#auditDialog .bar{padding:0 0 12px}
+#auditDialog p{line-height:1.5;font-size:.91rem;color:var(--muted)}
+.matrixScroll{margin:12px 0;overflow:auto;max-height:60dvh}
+#auditTable{width:100%;border-spacing:3px;border-collapse:separate;white-space:nowrap;font-size:.86rem;text-align:center}
+#auditTable th{color:var(--muted);font-weight:550;padding:5px 8px}
+#auditTable thead th{background:var(--soft);position:sticky;top:0;z-index:1}
+#auditTable tr th:first-child{text-align:left}
+#auditTable tr.activeCase th{color:var(--blue);box-shadow:inset 3px 0 var(--blue)}
+#auditTable .cellError{width:100%;min-width:52px;border:1px solid transparent;background:rgba(64,128,255,var(--alpha));height:32px;font-size:inherit;color:var(--ink);border-radius:5px;padding:0 6px}
+#auditTable .largest{border-color:var(--blue);font-weight:750}
+#auditTable .cellError:hover,#auditTable .cellError:focus-visible{color:white;background:#2153d4}
+#auditTable tbody td:last-child{font-weight:650}
+#maxJump{margin-left:auto}
+#probeMin{margin-top:12px;width:100%;color:var(--blue)}
+body[data-direct] .cases,body[data-direct] #geometry{display:none!important}
+body[data-direct] .live{color:var(--muted);background:var(--soft)}
+body[data-direct] .live b{background:currentColor}
+body[data-direct] .perf-main{min-width:0}
+body[data-direct] #perfCharts svg{cursor:crosshair}
+@media(max-width:940px){
+ #lab .stats{grid-template-columns:1fr 1fr;gap:10px 0}
+ #lab .stats>div:nth-child(odd){border:0}
+ #openAudit{grid-column:1/-1}
+ #auditDialog{padding:12px}
+ #lab .stats>div{padding:0 10px}
+ #lab .stats b{font-size:1.13rem}
+ #lab .stats span{font-size:.76rem}
+}
+#lab #openAudit span{color:white;opacity:1;margin:0;font-weight:600;font-size:.9rem}
+#lab .stats div span{opacity:1}
+#perfCharts{display:grid;grid-template-columns:minmax(0,1fr);column-gap:18px}
+#perfCharts .perf-legend{flex-wrap:wrap;gap:4px 13px;font-size:.8rem}
+#perfCharts .perf-fig figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px}
+#perfCharts .perf-fig figcaption span{font-size:.76rem}
+#perfResults .perf-stats{background:var(--soft);border-left:3px solid var(--blue);line-height:1.5;padding:8px 12px;color:var(--ink)}
+#perfResults .perf-probe{color:var(--muted);font-size:.84rem}
+@media(min-width:1090px){
+ #perfCharts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #perfCharts .perf-fig{grid-row:1}
+ #perfCharts .perf-legend{grid-row:2}
+}
+@media(max-width:730px){
+ #auditTable tr th:first-child{background:var(--soft);position:sticky;left:0;padding:4px 7px}
+ #auditTable thead th:first-child{z-index:2}
+ #auditTable tr th:first-child span{display:none}
+ #auditTable th,#auditTable td{font-size:.79rem}
+ #perfToggle button{padding:4px 10px}
+}
 </style>
 </head>
 <body class="research">
@@ -516,13 +573,13 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
 <div class="intro"><div class="headline"><h1 data-t="ebm"></h1><span class="live"><b></b><span data-t="live"></span></span></div><p data-t="device"></p><p class="tagline" data-t="tagline"></p></div>
 <div class="cases"><label for="case" data-t="cases"></label><div class="choose"><select id="case"></select></div></div>
 </div>
-<section class="stats" aria-label="Headline results">
-<div><b>0.46%</b><span data-t="statForward"></span></div>
-<div><b>0.48%</b><span data-t="statSurrogate"></span></div>
-<div><b>0.24%</b><span data-t="statInverse"></span></div>
-<div><b>~390×</b><span data-t="statSpeed"></span></div>
+<section class="stats card" aria-labelledby="openAudit">
+<div><b id="avgValue"></b><span data-t="meanField"></span></div>
+<div><b id="maxValue"></b><span data-t="worstField"></span></div>
+<div><b id="caseCount"></b><span data-t="validationCount"></span></div>
+<div><b id="latency"></b><span data-t="browserSpeed"></span></div>
+<button class="primary" id="openAudit" aria-haspopup="dialog"><span data-t="matrixBtn"></span> ↗</button>
 </section>
-<p class="scale" data-t="scale"></p>
 <div class="bench">
 <div class="card inputs">
 <div class="bar"><h2><i data-i="tune"></i><span data-t="inputs"></span></h2><button id="restore" class="plain"><i data-i="reset"></i><span data-t="reset"></span></button></div>
@@ -540,7 +597,7 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
   <p class="note" data-t="recorded"></p>
 </section>
 <section id="recovery" hidden>
-  <div class="segments inv-tabs" id="invTabs" role="tablist"><button data-invtab="aided" data-t="invTabAided" aria-pressed="true"></button><button data-invtab="direct" data-t="invTabDirect" aria-pressed="false"></button></div>
+  <div class="segments inv-tabs" id="invTabs" role="group"><button data-invtab="aided" data-t="invTabAided" aria-pressed="true"></button><button data-invtab="direct" data-t="invTabDirect" aria-pressed="false"></button></div>
   <div id="invAided">
   <label for="unknown" data-t="unknown"></label>
   <div class="choose"><select id="unknown"></select></div>
@@ -559,6 +616,7 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
     <article><h3 data-t="invPerfTitle"></h3><p data-t="invPerfBody"></p></article>
   </div>
   <p class="note perf-hint" data-t="perfHint"></p>
+  <button id="probeMin" data-t="exam"></button>
   </div>
   <p class="note" data-t="invConclusion"></p>
 </section>
@@ -574,26 +632,33 @@ html[data-theme=dark] .perf-results{background:#162136;border-color:var(--line)}
 <div id="charts"></div>
 <div class="perf-results perf-main" id="perfResults" hidden>
   <div class="perf-head"><h3 data-t="perfResTitle"></h3><div class="segments perf-toggle" id="perfToggle"><button data-case="W80">W80</button><button data-case="W200">W200</button></div></div>
+  <p class="perf-stats" id="perfStats"></p>
   <div id="perfCharts"></div>
   <p class="perf-probe" id="perfProbe"></p>
-  <p class="perf-stats" id="perfStats"></p>
+
   <p class="perf-verdict" data-t="perfVerdict"></p>
   <p class="note" data-t="perfNote"></p>
 </div>
 </div>
 </div>
+<p class="scale" data-t="scale"></p>
 <section class="about">
 <article><h2 data-t="directTitle"></h2><p data-t="directBody"></p></article>
 <article><h2 data-t="twoDTitle"></h2><p data-t="twoDBody"></p></article>
 </section>
 <footer><span>PINN4EBM &nbsp; / &nbsp; Leran Lyu · ETH Zurich</span><span class="footlinks"><a href="mailto:llr015@outlook.com">llr015@outlook.com</a> · <a href="https://www.linkedin.com/in/llr015" target="_blank" rel="noopener">LinkedIn</a></span><span data-t="ebmfoot"></span></footer>
 </main>
+<dialog id="auditDialog" aria-labelledby="matrixHeading">
+<div class="bar"><h2 id="matrixHeading" data-t="matrixTitle"></h2><button id="matrixClose" class="icon"><i data-i="close"></i></button></div>
+<p data-t="matrixHelp" id="matrixHint"></p>
+<div class="matrixScroll"><table id="auditTable" aria-describedby="matrixHint"></table></div>
+<button id="maxJump" class="primary" data-t="maxJump"></button></dialog>
 <dialog id="zoom"><div class="bar"><h2></h2><button class="icon" id="dismiss"><i data-i="close"></i></button></div><div id="large"></div></dialog>
 <dialog id="notes"><div class="bar"><h2 data-t="guide"></h2><button class="icon" id="close"><i data-i="close"></i></button></div><article></article></dialog>
 <script>
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
 const labels={
- guide:['Model guide','模型说明'],dark:['Dark','夜间模式'],light:['Light','日间模式'],switch:['中文','EN'],csv:['Export CSV','导出 CSV'],
+ guide:['Model guide','模型说明'],dark:['Dark','夜间模式'],light:['Light','日间模式'],switch:['中文','EN'],
  live:['Live','实时'],reset:['Reset','重置'],bias:['Bias voltage','偏置电压'],
  expand:['Expand','放大'],close:['Close','关闭'],
  device:['Energy balance model (EBM) · n⁺–n⁻–n⁺ silicon device','能量平衡模型（EBM）· n⁺–n⁻–n⁺ 硅器件']
@@ -602,14 +667,15 @@ const icons={
  pin:'M9 4h6m-5 0-1 7-4 4v1h14v-1l-4-4-1-7M12 16v6',
  book:'M12 6C9 4 6 4 2 4.5v15c4-1 7-.5 10 1.5 3-2 6-2.5 10-1.5v-15C18 4 15 4 12 6v15',
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
- download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+
  reset:'M3 11a9 9 0 1 1 2.5 7M3 4v7h7',play:'M7 4 20 12 7 20Z',pause:'M8 5v14M16 5v14',
  tune:'M3 6h3m5 0h10M3 12h11m5 0h2M3 18h5m5 0h8M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M19 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M13 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
  pulse:'M2 12h5l3-9 4 18 3-9h5',moon:'M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z',sun:'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-14v2m0 14v2M3 12H1m22 0h-2M5 5 3.5 3.5M20.5 20.5 19 19m0-14 1.5-1.5M3.5 20.5 5 19',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',close:'M5 5 19 19M19 5 5 19'
 };
 const icon=name=>'<svg viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?3:1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
 all('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
-let cn=new URLSearchParams(location.search).get('lang')==='zh'||localStorage.getItem('jl-lang')==='zh';
+function savedLanguage(){try{return localStorage.getItem('jl-lang')}catch{return null}}
+let cn=(new URLSearchParams(location.search).get('lang')||savedLanguage())==='zh';
 const t=k=>labels[k][+cn], set=(id,str)=>$(id).textContent=str;
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 function syncThemeBtn(){const dk=isDark();$('themeIcon').innerHTML=icon(dk?'sun':'moon');$('themeLabel').textContent=t(dk?'light':'dark');$('theme').setAttribute('aria-label',t(dk?'light':'dark'));$('theme').setAttribute('aria-pressed',dk)}
@@ -773,30 +839,30 @@ Object.assign(labels,{
  ebm:['5D PINN Surrogate','五维 PINN 代理模型'],inputs:['Model inputs','模型输入'],cases:['ATLAS cases','ATLAS 工况'],profiles:['Profiles','物理场'],errors:['Absolute error','绝对误差'],change:['Absolute difference','绝对差值'],ebmfoot:['1D energy balance · Arora mobility · Silicon at 300 K','一维能量平衡模型 · Arora 迁移率 · 硅晶格温度 300 K'],custom:['Custom inputs','自定义参数'],probe:['Position','位置'],widthIn:['n⁻ region width','n⁻ 区宽度'],plus:['n⁺ doping','n⁺ 区掺杂'],minus:['n⁻ doping','n⁻ 区掺杂'],pin:['Pin current profile','固定当前曲线'],unpin:['Unpin profile','取消固定'],pinned:['Pinned PINN','固定的 PINN'],compare:['Compare inputs','参数对比'],valid:['ATLAS validation','ATLAS 验证'],mean:['Mean relative L²','平均相对 L² 误差'],max:['Largest relative L²','最大相对 L² 误差'],rel:['Relative L²','相对 L²'],difference:['Relative change','相对变化'],avgdiff:['Mean relative change','平均相对变化'],maxdiff:['Largest change','最大相对变化'],refNote:['The reference follows the selected ATLAS case.','参考曲线来自所选 ATLAS 工况。'],noMatch:['No ATLAS reference for these inputs.','当前参数没有匹配的 ATLAS 数据。'],pinNote:['Change an input to compare two PINN predictions.','修改输入参数，对比两组 PINN 预测。'],fixed:['Baseline','基准'],pos:['Probe','探针'],errorInfo:['8 fields (5 ATLAS + 3 derived) · 303 ATLAS samples','8 个物理场（5 个 ATLAS + 3 个派生）· 303 个 ATLAS 采样点'],probeHelp:['Move across any plot to probe all eight fields at the same x.','在任一图中移动探针，同步读取八个场。'],currentMode:['Current PINN','当前 PINN']
 });
 Object.assign(labels,{
- tagline:['A neural surrogate for semiconductor device physics — real-time predictions of the full internal state of an n⁺–n⁻–n⁺ silicon device, validated against Silvaco Atlas (mean error 0.48% over 12 held-out cases). Drag the sliders and compare.','用神经网络代理半导体器件仿真：实时预测 n⁺–n⁻–n⁺ 硅器件的完整内部物理场，与 Silvaco Atlas 对照，12 个留出工况平均误差 0.48%。拖动滑块即可对比。'],
- statForward:['Forward worst-field error','正向求解最差场误差'],
- statSurrogate:['5D surrogate mean error · 12 cases × 8 fields','五维代理平均误差 · 12 工况 × 8 场'],
- statInverse:['Inverse E(x) fit error','逆反演电场拟合误差'],
- statSpeed:['faster per case than Atlas (~145 s → ~0.4 s)','单例快于 Atlas（约 145 秒 → 约 0.4 秒）'],
+ tagline:['Explore eight fields with a physics-only model. Choose an ATLAS case to compare, or adjust the inputs for a new prediction.','用纯物理训练的模型探索八个物理场。选择 ATLAS 工况可核对误差，调节参数可预测新工况。'],
+
+
+
+
  scale:['26,624 collocation points · 0/3/10/20-profile supervision ablation · 4 seeds · 18-start inverse study. Slider ranges are the training domain — no extrapolation.','26,624 个配点 · 0/3/10/20 条监督 profile 消融 · 四种子 · 18 起点逆问题研究。滑块范围即训练域，不做外推。'],
  inverseMethod:['Live demo: damped Gauss–Newton in your browser (the original study used Adam). Target values are shown for assessment and excluded from the optimizer — this is not a blind inversion.','实时演示：浏览器内阻尼 Gauss–Newton（原研究使用 Adam）。目标值仅供对照、已排除在优化之外——这不是盲反演。'],
  invTabAided:['Surrogate-aided','代理辅助反演'],
- invTabDirect:['Direct inverse','直接反演（性能复现）'],
+ invTabDirect:['Direct inverse','直接反演'],
  invAidedTitle:['① Surrogate-aided inverse — live demo','① 代理辅助反演（surrogate-aided）——实时演示'],
- invAidedBody:['The 5D surrogate stays frozen and acts as the forward model; only scalar device parameters (W, η⁺, η⁻, V) are optimized to match the target E(x). The original study used Adam; this page runs damped Gauss–Newton instead. One or two unknowns recover accurately (η⁻ within −0.065%), but recovering all four jointly succeeded from only 1 of 3 starts — η⁻ is weakly identifiable.','五维代理模型保持冻结、充当正向模型，只优化标量器件参数（W、η⁺、η⁻、V）去匹配目标电场 E(x)。原研究使用 Adam，本页改用阻尼 Gauss–Newton。反演一到两个参数时恢复准确（η⁻ 误差 −0.065%），但四参数联合反演仅 1/3 起点合格——η⁻ 弱可辨识。'],
- invPerfTitle:['② Performance-reproduction inverse (direct) — study result, not live','② 性能复现反演（performance reproduction，直接反演）——研究结果，非实时演示'],
- invPerfBody:['No surrogate is used. A joint EBM PINN and a free donor function η_D(x) are trained together to reproduce the complete target field E(x) (contact endpoints known), i.e. design a doping profile whose performance matches the target. It fits E(x) to 0.23–0.29%, yet underestimates the center doping by 26–1,525×.','不使用代理模型。将 EBM PINN 与自由掺杂函数 η_D(x) 联合训练，去复现完整的目标电场 E(x)（接触端点已知），即设计一个性能与目标一致的掺杂分布。它把电场拟合到 0.23–0.29%，中心掺杂却被低估 26–1,525 倍。'],
+ invAidedBody:['Start by fitting W alone. Then fit all four parameters from different initial guesses. Compare the estimates and the other seven fields across runs.','先单独反演 W，再从不同初值同时反演四个参数。对比各次的估计结果与其余七个场的误差。'],
+ invPerfTitle:['Recovering a donor profile','反推掺杂分布'],
+ invPerfBody:['A PINN and a flexible donor profile were trained together to fit E(x), with known doping at the contacts. The two devices below were trained separately.','固定两端接触区的掺杂，将 EBM PINN 与掺杂函数联合训练，拟合目标电场。两种宽度分别训练。'],
  perfResTitle:['Performance-reproduction results (offline)','性能复现结果展示（离线）'],
- perfField:['Target vs reproduced electric field E(x)','目标电场 vs 复现电场 E(x)'],
- perfDoping:['True vs learned doping η_D(x), log scale','真实掺杂 vs 学习掺杂 η_D(x)（对数）'],
+ perfField:['Electric field E(x)','电场 E(x)'],
+ perfDoping:['Donor profile ηᴅ(x)','掺杂分布 ηᴅ(x)'],
  perfTarget:['Target (Atlas, dashed)','目标（Atlas，虚线）'],perfRepro:['Reproduced (solid)','复现（实线）'],
  perfTrue:['True doping (dashed)','真实掺杂（虚线）'],perfLearned:['Learned η_D(x) (solid)','学习到的 η_D(x)（实线）'],
  perfVerdict:['Reproducing the performance ≠ recovering the device.','性能复现成功 ≠ 器件被找回。'],
- perfNote:['Offline training results, not a live demo: each run jointly trains a PINN and η_D(x) for ~70 minutes, so it cannot run interactively in the browser. Curves redrawn from the saved run data (101 of 1,001 points).','离线训练结果展示，非实时演示：每例需联合训练 PINN 与 η_D(x) 约 70 分钟，无法在浏览器里交互运行。曲线由保存的运行数据重绘（1,001 点抽稀至 101 点）。'],
- perfHint:['Results are shown in the main panel on the right. Drag the Position slider (or move across either chart) to probe both curves at the same x.','结果在右侧主区域展示。拖动位置（Position）滑块，或在任一图中移动，可同步探查两条曲线在同一 x 处的读数。'],
- invConclusion:['Both kinds ask the same question — does fitting E(x) pin down the device? — and both answer: not uniquely. A small field residual does not guarantee correct parameters or doping; that identifiability limit is the point of this mode.','两种反演问的是同一个问题——拟合好 E(x) 能否唯一确定器件？答案都是：不能。电场残差小不保证参数或掺杂正确；这个可辨识性极限正是本模式要展示的。'],
+ perfNote:['Offline training results, not a live demo: each run jointly trains a PINN and η_D(x) for ~70 minutes, so it cannot run interactively in the browser. Curves redrawn from the saved run data (102 of 1,001 points, including the donor minimum).','离线训练结果展示，非实时演示：每例需联合训练 PINN 与 η_D(x) 约 70 分钟，无法在浏览器里交互运行。曲线由保存的运行数据重绘（1,001 点中选取 102 点，含掺杂最低点）。'],
+ perfHint:['Find the lowest learned doping, then compare the two fields at the same x.','定位反演掺杂最低点，对照同一位置的电场和掺杂读数。'],
+ invConclusion:['A small field residual alone cannot establish that the recovered device parameters are correct. Check them against the known device.','仅凭电场残差很小，无法判断器件参数是否恢复准确。还需要对照已知器件。'],
  directTitle:['Two inverse problems, one lesson','两种逆问题，同一个教训'],
- directBody:['This project studies inverse design two ways — surrogate-aided parameter recovery (the live Inverse mode) and direct performance reproduction (training a free doping profile to match a target field). Use the sub-tabs at the top of the Inverse panel to switch between the live demo and the direct-inverse results; its Model guide compares the two. Both show that fitting the field well does not uniquely determine the device.','本项目以两种方式研究逆设计——代理辅助参数恢复（实时 Inverse 模式）与直接性能复现（训练自由掺杂分布去匹配目标电场）。在 Inverse 面板顶部用子页签切换实时演示与直接反演结果，Model guide 中有两者对照；共同结论是：电场拟合得好，并不唯一确定器件。'],
+ directBody:['Fit scalar parameters with the frozen surrogate, then inspect the learned doping profile in Direct inverse. At W = 200 nm the electric field matches within 0.29% in relative L², yet the learned doping at its minimum is about 1/1,525 of the reference value.','先用冻结的代理模型反演器件参数，再看直接反演的掺杂分布。W = 200 nm 时，电场相对 L² 误差仅 0.29%，但反演得到的最低掺杂仅为同一位置真实值的约 1/1,525。'],
  twoDTitle:['Ongoing: 2D extension','进行中：二维扩展'],
  twoDBody:['The same energy-balance PINN is being extended to a 2D corner-contact device, with controlled sampling and loss-weighting ablations (13 cases so far; e.g. a temperature offset cut temperature error 26.9% → 9.6%, area weighting cut current error 4.27% → 2.28%).','同一能量平衡 PINN 正在扩展到二维角接触器件，已完成受控的采样与损失权重消融（迄今 13 例；例如温度 offset 将温度误差从 26.9% 降到 9.6%，面积权重将电流误差从 4.27% 降到 2.28%）。']
 });
@@ -828,6 +894,71 @@ const meta=[null,
  ['Current density','电子电流密度','Jₙ','kA/cm²',1e-7,'Jn_A_m-2'],
  ['Momentum density','电子动量密度','pₙ','10⁻³ kg m⁻² s⁻¹',1e3,'pn_kg_m-2_s-1'],
  ['Energy density','电子能量密度','wₙ','kJ/m³',1e-3,'wn_J_m-3']];
+// The build evaluates the exact inference code and weights embedded in this page.
+const audit = [[0.08806772236823371, 0.8460394239428557, 0.12317647080978988, 0.9657813468598793, 0.42541562967453744, 1.5254001181966426, 1.5254001181966432, 1.0013427398161978], [0.07888167436608515, 1.116788592529302, 0.09268001702924537, 1.1747910116517906, 1.225305137262347, 0.07295073772481023, 0.07295073772481123, 0.4847002042723928], [0.03303741044558514, 0.27378071098648743, 0.05433202167413612, 0.32151944843523395, 0.396410737431673, 0.22051456436786074, 0.2205145643678602, 0.254066698882027], [0.04227706118961937, 0.5433805283476243, 0.15847962990557687, 0.6803590258927396, 0.6333357132781736, 1.0318395344713893, 1.0318395344713898, 0.616579786770734], [0.10151481617606462, 0.4516814099590572, 0.13094972503234145, 0.4437374939260612, 0.3659440884270989, 0.45831521365043104, 0.4583152136504302, 0.390423996629686], [0.04941115255124798, 0.6108289807963411, 0.11603232752779696, 0.4562761395078795, 0.46608672676854684, 1.2411426007156023, 1.2411426007156012, 0.7163932438212173], [0.0423897338051569, 0.35880838328924924, 0.1810083230863754, 0.5791025433288385, 0.5214673334528811, 0.3520112174271633, 0.3520112174271633, 0.5363143318171155], [0.04252350578179841, 0.753831393832375, 0.14155112536351325, 0.7888067855461064, 1.7002934231925084, 0.770179803117458, 0.7701798031174583, 1.010055451202479], [0.05020579471792145, 0.8877894695979024, 0.16159045326839694, 0.899512717828155, 2.107030525417936, 0.4964627539307846, 0.4964627539307851, 1.189285940987305], [0.058908206075594986, 0.8896927507062431, 0.14942140594654138, 0.9711430575093069, 2.324677907020029, 1.8950766245256667, 1.8950766245256663, 1.0699504147222205], [0.11494526441076947, 0.8387494937477473, 0.1113278282796213, 1.2500789882954337, 2.2174033084431315, 2.3511823041690647, 2.3511823041690674, 0.6826870073581187], [0.25516999504905363, 1.0973797894068533, 0.10853913931783969, 1.7770509877871765, 2.7347603660543265, 0.5344416662457482, 0.534441666245747, 0.38825718635705486]];
+const flat = audit.flat(), average=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const maxError=Math.max(...flat);
+let latency=null;
+Object.assign(labels,{
+ matrixBtn:['Explore all errors','查看全部误差'],
+ matrixTitle:['ATLAS validation','ATLAS 验证总览'],
+ matrixHelp:['Relative L² (%) on 303 nodes. Pick a value to load its device and inspect that field. This replaces any pinned comparison.','303 个节点上的相对 L² 误差（%）。点击数值，加载对应器件并放大该物理场，同时解除已固定的对比。'],
+ worstField:['Largest single error','最大单场误差'],
+ meanField:['Mean relative L²','平均相对 L² 误差'],
+ validationCount:['Cases × fields','工况 × 物理场'],
+ browserSpeed:['Last inference · 1,000 points','本机推理 · 1,000 点'],
+ offlineTitle:['Direct inverse','直接反演'],
+ offlineSub:['Learn a donor profile from the target electric field · Saved training results','从目标电场反推掺杂分布 · 离线训练结果'],
+ recordedTag:['Offline','离线结果'],
+ exam:['Probe minimum','定位掺杂最低点'],
+ maxJump:['Inspect largest error','查看最大误差'],
+ avgCol:['Mean','均值']
+});
+function refreshSummary(){
+ set('avgValue',pct(average(flat)));
+ set('maxValue',pct(maxError));
+ set('caseCount',audit.length+' × '+audit[0].length);
+ set('latency',latency===null?'…':Math.max(0.1,latency).toFixed(1)+' ms');
+ $('matrixClose').setAttribute('aria-label',t('close'));
+}
+function inspectField(row,f){
+ $('auditDialog').close();
+ errors=false;
+ loadCase(row);
+ $('field'+f).querySelector('.enlarge').click();
+}
+function openAudit(){
+ if(quick)simulateLab();
+ const fmtErr=v=>v<.005?'<0.01':v.toFixed(2);
+ const table=$('auditTable');
+ const columns=meta.slice(1).map((field,i)=>'<th scope="col" title="'+name(i+1)+'">'+field[2]+'</th>').join('');
+ table.innerHTML='<thead><tr><th scope="col">W (nm)<span> · η⁺ / η⁻ · V</span></th>'+columns+'<th scope="col">'+t('avgCol')+'</th></tr></thead><tbody></tbody>';
+ audit.forEach((row,i)=>{
+   const tr=table.tBodies[0].insertRow(), device=tupleText(benchmarks[i].params);
+   if(!pinned&&selected===i)tr.className='activeCase';
+   const [width,...rest]=device.split(' nm');
+   tr.innerHTML='<th scope="row" title="'+device+'">'+width+'<span> nm'+rest.join('')+'</span></th>';
+   row.forEach((v,k)=>{
+     const b=document.createElement('button');
+     b.textContent=fmtErr(v);
+     b.className='cellError'+(v===maxError?' largest':'');
+     b.style.setProperty('--alpha',.04+.27*Math.sqrt(v/maxError));
+     b.title=device+' · '+name(k+1)+' · '+v.toFixed(4)+'%';
+     b.setAttribute('aria-label',b.title);
+     b.onclick=()=>inspectField(i,k+1);
+     tr.insertCell().append(b);
+   });
+   tr.insertCell().textContent=fmtErr(average(row));
+ });
+ $('auditDialog').showModal();
+}
+$('openAudit').onclick=openAudit;
+$('matrixClose').onclick=()=>$('auditDialog').close();
+$('maxJump').onclick=()=>{
+ const i=flat.indexOf(maxError), n=audit[0].length;
+ inspectField(Math.floor(i/n),1+i%n);
+};
+
 const params=[['widthIn','W',80,220,1],['plus','η⁺',17,18,.01],['minus','η⁻',15,16,.01],['bias','V',.1,.6,.01],['probe','x',0,300,1]];
 const infer=makePredictor(ebmData);
 let pos=150,tuple,profile,comp,pinned=null,errors=false,scores,selected,timer,expanded=0,quick=false;
@@ -942,12 +1073,14 @@ function draw(el,f,big=false){
 }
 function probe(){
  $('input4').value=pos;controls(4);
+ if(mode==='inverse'&&invTab==='direct'){perfPanel();return}
  document.querySelector('.toolbar .axis').textContent='x = '+pos+' nm';
  all('.trace').forEach(el=>el.paint?.());
- if(mode==='inverse'&&invTab==='direct')perfPanel();
+
  if(expanded)$('zoom').querySelector('h2').textContent=name(expanded)+' · x = '+pos+' nm';
 }
 function paint(){
+ if(mode==='inverse'&&invTab==='direct'){perfPanel();return}
  const valid=isAtlas(),solo=!comp;
  document.body.classList.toggle('pinned',!!pinned);
  $('compared').hidden=errors||solo;
@@ -996,7 +1129,9 @@ function simulateLab(preview=false){
  const next=read();
  if(!preview&&profile&&!quick&&same(tuple,next)&&profile[0].length===1000){compare();return}
  tuple=next;quick=preview;
+ const begin=performance.now();
  profile=infer(tuple,preview?121:1000);
+ if(!preview){latency=performance.now()-begin;refreshSummary()}
  for(let i=0;i<4;i++)controls(i);
  device();compare();
  if(preview)timer=setTimeout(()=>simulateLab(),115);
@@ -1045,11 +1180,12 @@ function reset(){
  errors=false;pos=150;stopPlay();stopFit();
  if($mode('surrogate')) loadCase(2);
  if($mode('forward')){forwardIndex=0;stage=4;headings();showFrame()}
+ if($mode('inverse')&&invTab==='direct'){perfCase='W200';probe();return}
  if($mode('inverse')){targetIndex=2;group=0;start=1;headings();setupFit()}
  probe();
 }
 function locale(){
- translate();headings();
+ translate();headings();refreshSummary();
  $('dismiss').setAttribute('aria-label',t('close'));
  if(!profile)reset();
  else{
@@ -1132,13 +1268,14 @@ function stopFit(){
 
 // Performance-reproduction (direct inverse) offline results, redrawn from
 // pinn4ebm/outputs/complete_baseline_20261208_135534/09_4_direct_inverse_analysis/field_and_donor_profiles.csv
-// (read-only from the author's thesis folder; every 10th of 1,001 points).
-const directData={"W80":{"x":[0.0,3.0,6.0,9.0,12.0,15.0,18.0,21.0,24.0,27.0,30.0,33.0,36.0,39.0,42.0,45.0,48.0,51.0,54.0,57.0,60.0,63.0,66.0,69.0,72.0,75.0,78.0,81.0,84.0,87.0,90.0,93.0,96.0,99.0,102.0,105.0,108.0,111.0,114.0,117.0,120.0,123.0,126.0,129.0,132.0,135.0,138.0,141.0,144.0,147.0,150.0,153.0,156.0,159.0,162.0,165.0,168.0,171.0,174.0,177.0,180.0,183.0,186.0,189.0,192.0,195.0,198.0,201.0,204.0,207.0,210.0,213.0,216.0,219.0,222.0,225.0,228.0,231.0,234.0,237.0,240.0,243.0,246.0,249.0,252.0,255.0,258.0,261.0,264.0,267.0,270.0,273.0,276.0,279.0,282.0,285.0,288.0,291.0,294.0,297.0,300.0],"eT":[-11.426,-11.359,-11.215,-11.046,-10.876,-10.716,-10.57,-10.439,-10.322,-10.218,-10.125,-10.042,-9.968,-9.901,-9.84,-9.785,-9.734,-9.686,-9.641,-9.598,-9.556,-9.514,-9.471,-9.426,-9.377,-9.321,-9.254,-9.168,-9.045,-8.853,-8.524,-7.922,-6.765,-4.487,0.021,8.678,22.752,29.961,21.305,11.818,4.139,-2.208,-7.621,-12.354,-16.574,-20.401,-23.919,-27.197,-30.29,-33.244,-36.101,-38.904,-41.694,-44.517,-47.425,-50.482,-53.766,-57.382,-61.471,-66.228,-71.94,-79.027,-87.912,-95.452,-84.416,-62.334,-43.854,-30.204,-20.612,-14.138,-9.931,-7.304,-5.743,-4.883,-4.473,-4.346,-4.393,-4.542,-4.748,-4.982,-5.227,-5.471,-5.705,-5.926,-6.13,-6.314,-6.476,-6.614,-6.725,-6.807,-6.857,-6.871,-6.844,-6.77,-6.642,-6.451,-6.19,-5.857,-5.466,-5.075,-4.868],"eP":[-11.457,-11.35,-11.204,-11.041,-10.876,-10.719,-10.573,-10.442,-10.326,-10.222,-10.13,-10.048,-9.974,-9.907,-9.846,-9.789,-9.736,-9.686,-9.639,-9.594,-9.551,-9.51,-9.468,-9.426,-9.38,-9.326,-9.259,-9.171,-9.044,-8.848,-8.522,-7.927,-6.776,-4.489,0.032,8.666,22.759,30.265,21.224,11.827,4.156,-2.2,-7.621,-12.355,-16.573,-20.401,-23.924,-27.202,-30.291,-33.243,-36.102,-38.908,-41.699,-44.519,-47.424,-50.483,-53.772,-57.387,-61.471,-66.231,-71.941,-79.04,-87.967,-94.972,-84.299,-62.363,-43.821,-30.224,-20.626,-14.136,-9.922,-7.298,-5.747,-4.895,-4.488,-4.359,-4.399,-4.541,-4.742,-4.975,-5.22,-5.466,-5.704,-5.929,-6.135,-6.321,-6.483,-6.621,-6.731,-6.812,-6.861,-6.873,-6.843,-6.766,-6.635,-6.444,-6.187,-5.865,-5.485,-5.089,-4.845],"etaT":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,17.997,17.945,17.431,16.278,15.281,15.019,15.001,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.001,15.019,15.281,16.278,17.431,17.945,17.997,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0],"etaP":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.002,18.002,18.002,18.002,18.003,18.003,18.003,18.003,18.004,18.004,18.004,18.005,18.005,18.006,18.006,18.007,18.007,18.008,18.007,18.002,17.952,17.419,16.413,15.746,15.298,14.97,14.717,14.516,14.351,14.215,14.098,13.997,13.909,13.831,13.763,13.703,13.654,13.617,13.595,13.593,13.618,13.68,13.794,13.992,14.346,15.033,16.289,17.478,17.929,17.999,17.999,17.999,18.0,18.001,18.001,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.001,18.001,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.001,18.001,18.0,18.0,18.0,18.0,18.0,18.0,18.0]},"W200":{"x":[0.0,3.0,6.0,9.0,12.0,15.0,18.0,21.0,24.0,27.0,30.0,33.0,36.0,39.0,42.0,45.0,48.0,51.0,54.0,57.0,60.0,63.0,66.0,69.0,72.0,75.0,78.0,81.0,84.0,87.0,90.0,93.0,96.0,99.0,102.0,105.0,108.0,111.0,114.0,117.0,120.0,123.0,126.0,129.0,132.0,135.0,138.0,141.0,144.0,147.0,150.0,153.0,156.0,159.0,162.0,165.0,168.0,171.0,174.0,177.0,180.0,183.0,186.0,189.0,192.0,195.0,198.0,201.0,204.0,207.0,210.0,213.0,216.0,219.0,222.0,225.0,228.0,231.0,234.0,237.0,240.0,243.0,246.0,249.0,252.0,255.0,258.0,261.0,264.0,267.0,270.0,273.0,276.0,279.0,282.0,285.0,288.0,291.0,294.0,297.0,300.0],"eT":[-1.898,-1.892,-1.876,-1.853,-1.824,-1.788,-1.741,-1.676,-1.578,-1.416,-1.127,-0.576,0.516,2.724,7.187,15.89,30.151,37.747,30.089,22.133,16.161,11.527,7.772,4.627,1.925,-0.443,-2.55,-4.449,-6.179,-7.767,-9.236,-10.604,-11.884,-13.087,-14.223,-15.298,-16.32,-17.294,-18.223,-19.113,-19.967,-20.787,-21.577,-22.338,-23.072,-23.782,-24.469,-25.135,-25.781,-26.409,-27.019,-27.613,-28.192,-28.757,-29.309,-29.85,-30.381,-30.902,-31.415,-31.923,-32.425,-32.925,-33.423,-33.924,-34.428,-34.941,-35.465,-36.007,-36.572,-37.167,-37.804,-38.496,-39.258,-40.115,-41.096,-42.244,-43.617,-45.298,-47.404,-50.109,-53.678,-58.516,-65.062,-70.353,-58.0,-36.641,-20.791,-10.762,-4.866,-1.601,0.1,0.916,1.253,1.346,1.325,1.265,1.205,1.168,1.161,1.179,1.197],"eP":[-1.903,-1.893,-1.879,-1.86,-1.832,-1.795,-1.745,-1.677,-1.575,-1.411,-1.12,-0.576,0.496,2.701,7.195,15.907,30.14,38.047,30.024,22.147,16.17,11.528,7.778,4.624,1.915,-0.451,-2.553,-4.448,-6.176,-7.766,-9.238,-10.609,-11.892,-13.095,-14.229,-15.301,-16.319,-17.29,-18.22,-19.111,-19.967,-20.791,-21.583,-22.345,-23.079,-23.788,-24.473,-25.136,-25.781,-26.408,-27.018,-27.614,-28.195,-28.763,-29.316,-29.857,-30.386,-30.905,-31.415,-31.92,-32.422,-32.923,-33.425,-33.929,-34.437,-34.949,-35.47,-36.006,-36.568,-37.167,-37.811,-38.507,-39.265,-40.112,-41.093,-42.253,-43.629,-45.294,-47.406,-50.121,-53.678,-58.52,-65.093,-69.779,-57.819,-36.709,-20.749,-10.748,-4.886,-1.626,0.094,0.928,1.269,1.353,1.322,1.257,1.2,1.168,1.164,1.179,1.198],"etaT":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,17.997,17.945,17.431,16.278,15.281,15.019,15.001,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.001,15.019,15.281,16.278,17.431,17.945,17.997,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0],"etaP":[18.0,18.0,18.001,18.002,18.002,18.003,18.004,18.004,18.005,18.005,18.005,18.005,18.006,18.006,18.007,18.001,17.952,17.414,16.387,15.636,15.092,14.676,14.347,14.079,13.86,13.678,13.525,13.395,13.282,13.184,13.096,13.017,12.945,12.879,12.817,12.759,12.704,12.652,12.602,12.553,12.506,12.46,12.415,12.371,12.328,12.286,12.245,12.205,12.166,12.128,12.091,12.056,12.023,11.991,11.96,11.932,11.906,11.883,11.862,11.845,11.831,11.822,11.817,11.818,11.825,11.839,11.861,11.892,11.933,11.985,12.049,12.128,12.221,12.333,12.465,12.623,12.812,13.041,13.325,13.692,14.21,15.037,16.31,17.478,17.927,18.0,18.001,18.001,18.002,18.003,18.003,18.003,18.003,18.002,18.002,18.001,18.001,18.001,18.001,18.0,18.0]}};
-const directStats={W80:{fit:'0.230%',ratio:'26×',min:'3.90×10¹³ cm⁻³',at:'163.8 nm'},W200:{fit:'0.289%',ratio:'1,525×',min:'6.56×10¹¹ cm⁻³',at:'187.2 nm'}};
+// (read-only from the author's thesis folder; every 10th point plus the donor minimum).
+const directData={"W80":{"x":[0.0,3.0,6.0,9.0,12.0,15.0,18.0,21.0,24.0,27.0,30.0,33.0,36.0,39.0,42.0,45.0,48.0,51.0,54.0,57.0,60.0,63.0,66.0,69.0,72.0,75.0,78.0,81.0,84.0,87.0,90.0,93.0,96.0,99.0,102.0,105.0,108.0,111.0,114.0,117.0,120.0,123.0,126.0,129.0,132.0,135.0,138.0,141.0,144.0,147.0,150.0,153.0,156.0,159.0,162.0,163.8,165.0,168.0,171.0,174.0,177.0,180.0,183.0,186.0,189.0,192.0,195.0,198.0,201.0,204.0,207.0,210.0,213.0,216.0,219.0,222.0,225.0,228.0,231.0,234.0,237.0,240.0,243.0,246.0,249.0,252.0,255.0,258.0,261.0,264.0,267.0,270.0,273.0,276.0,279.0,282.0,285.0,288.0,291.0,294.0,297.0,300.0],"eT":[-11.426,-11.359,-11.215,-11.046,-10.876,-10.716,-10.57,-10.439,-10.322,-10.218,-10.125,-10.042,-9.968,-9.901,-9.84,-9.785,-9.734,-9.686,-9.641,-9.598,-9.556,-9.514,-9.471,-9.426,-9.377,-9.321,-9.254,-9.168,-9.045,-8.853,-8.524,-7.922,-6.765,-4.487,0.021,8.678,22.752,29.961,21.305,11.818,4.139,-2.208,-7.621,-12.354,-16.574,-20.401,-23.919,-27.197,-30.29,-33.244,-36.101,-38.904,-41.694,-44.517,-47.425,-49.23857057999999,-50.482,-53.766,-57.382,-61.471,-66.228,-71.94,-79.027,-87.912,-95.452,-84.416,-62.334,-43.854,-30.204,-20.612,-14.138,-9.931,-7.304,-5.743,-4.883,-4.473,-4.346,-4.393,-4.542,-4.748,-4.982,-5.227,-5.471,-5.705,-5.926,-6.13,-6.314,-6.476,-6.614,-6.725,-6.807,-6.857,-6.871,-6.844,-6.77,-6.642,-6.451,-6.19,-5.857,-5.466,-5.075,-4.868],"eP":[-11.457,-11.35,-11.204,-11.041,-10.876,-10.719,-10.573,-10.442,-10.326,-10.222,-10.13,-10.048,-9.974,-9.907,-9.846,-9.789,-9.736,-9.686,-9.639,-9.594,-9.551,-9.51,-9.468,-9.426,-9.38,-9.326,-9.259,-9.171,-9.044,-8.848,-8.522,-7.927,-6.776,-4.489,0.032,8.666,22.759,30.265,21.224,11.827,4.156,-2.2,-7.621,-12.355,-16.573,-20.401,-23.924,-27.202,-30.291,-33.243,-36.102,-38.908,-41.699,-44.519,-47.424,-49.23631697170548,-50.483,-53.772,-57.387,-61.471,-66.231,-71.941,-79.04,-87.967,-94.972,-84.299,-62.363,-43.821,-30.224,-20.626,-14.136,-9.922,-7.298,-5.747,-4.895,-4.488,-4.359,-4.399,-4.541,-4.742,-4.975,-5.22,-5.466,-5.704,-5.929,-6.135,-6.321,-6.483,-6.621,-6.731,-6.812,-6.861,-6.873,-6.843,-6.766,-6.635,-6.444,-6.187,-5.865,-5.485,-5.089,-4.845],"etaT":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,17.997,17.945,17.431,16.278,15.281,15.019,15.001,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.001,15.019,15.281,16.278,17.431,17.945,17.997,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0],"etaP":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.002,18.002,18.002,18.002,18.003,18.003,18.003,18.003,18.004,18.004,18.004,18.005,18.005,18.006,18.006,18.007,18.007,18.008,18.007,18.002,17.952,17.419,16.413,15.746,15.298,14.97,14.717,14.516,14.351,14.215,14.098,13.997,13.909,13.831,13.763,13.703,13.654,13.617,13.595,13.590957004841467,13.593,13.618,13.68,13.794,13.992,14.346,15.033,16.289,17.478,17.929,17.999,17.999,17.999,18.0,18.001,18.001,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.001,18.001,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.001,18.001,18.001,18.001,18.001,18.001,18.0,18.0,18.0,18.0,18.0,18.0,18.0]},"W200":{"x":[0.0,3.0,6.0,9.0,12.0,15.0,18.0,21.0,24.0,27.0,30.0,33.0,36.0,39.0,42.0,45.0,48.0,51.0,54.0,57.0,60.0,63.0,66.0,69.0,72.0,75.0,78.0,81.0,84.0,87.0,90.0,93.0,96.0,99.0,102.0,105.0,108.0,111.0,114.0,117.0,120.0,123.0,126.0,129.0,132.0,135.0,138.0,141.0,144.0,147.0,150.0,153.0,156.0,159.0,162.0,165.0,168.0,171.0,174.0,177.0,180.0,183.0,186.0,187.2,189.0,192.0,195.0,198.0,201.0,204.0,207.0,210.0,213.0,216.0,219.0,222.0,225.0,228.0,231.0,234.0,237.0,240.0,243.0,246.0,249.0,252.0,255.0,258.0,261.0,264.0,267.0,270.0,273.0,276.0,279.0,282.0,285.0,288.0,291.0,294.0,297.0,300.0],"eT":[-1.898,-1.892,-1.876,-1.853,-1.824,-1.788,-1.741,-1.676,-1.578,-1.416,-1.127,-0.576,0.516,2.724,7.187,15.89,30.151,37.747,30.089,22.133,16.161,11.527,7.772,4.627,1.925,-0.443,-2.55,-4.449,-6.179,-7.767,-9.236,-10.604,-11.884,-13.087,-14.223,-15.298,-16.32,-17.294,-18.223,-19.113,-19.967,-20.787,-21.577,-22.338,-23.072,-23.782,-24.469,-25.135,-25.781,-26.409,-27.019,-27.613,-28.192,-28.757,-29.309,-29.85,-30.381,-30.902,-31.415,-31.923,-32.425,-32.925,-33.423,-33.62307598,-33.924,-34.428,-34.941,-35.465,-36.007,-36.572,-37.167,-37.804,-38.496,-39.258,-40.115,-41.096,-42.244,-43.617,-45.298,-47.404,-50.109,-53.678,-58.516,-65.062,-70.353,-58.0,-36.641,-20.791,-10.762,-4.866,-1.601,0.1,0.916,1.253,1.346,1.325,1.265,1.205,1.168,1.161,1.179,1.197],"eP":[-1.903,-1.893,-1.879,-1.86,-1.832,-1.795,-1.745,-1.677,-1.575,-1.411,-1.12,-0.576,0.496,2.701,7.195,15.907,30.14,38.047,30.024,22.147,16.17,11.528,7.778,4.624,1.915,-0.451,-2.553,-4.448,-6.176,-7.766,-9.238,-10.609,-11.892,-13.095,-14.229,-15.301,-16.319,-17.29,-18.22,-19.111,-19.967,-20.791,-21.583,-22.345,-23.079,-23.788,-24.473,-25.136,-25.781,-26.408,-27.018,-27.614,-28.195,-28.763,-29.316,-29.857,-30.386,-30.905,-31.415,-31.92,-32.422,-32.923,-33.425,-33.626221056106424,-33.929,-34.437,-34.949,-35.47,-36.006,-36.568,-37.167,-37.811,-38.507,-39.265,-40.112,-41.093,-42.253,-43.629,-45.294,-47.406,-50.121,-53.678,-58.52,-65.093,-69.779,-57.819,-36.709,-20.749,-10.748,-4.886,-1.626,0.094,0.928,1.269,1.353,1.322,1.257,1.2,1.168,1.164,1.179,1.198],"etaT":[18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,17.997,17.945,17.431,16.278,15.281,15.019,15.001,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.0,15.001,15.019,15.281,16.278,17.431,17.945,17.997,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0,18.0],"etaP":[18.0,18.0,18.001,18.002,18.002,18.003,18.004,18.004,18.005,18.005,18.005,18.005,18.006,18.006,18.007,18.001,17.952,17.414,16.387,15.636,15.092,14.676,14.347,14.079,13.86,13.678,13.525,13.395,13.282,13.184,13.096,13.017,12.945,12.879,12.817,12.759,12.704,12.652,12.602,12.553,12.506,12.46,12.415,12.371,12.328,12.286,12.245,12.205,12.166,12.128,12.091,12.056,12.023,11.991,11.96,11.932,11.906,11.883,11.862,11.845,11.831,11.822,11.817,11.816664207302217,11.818,11.825,11.839,11.861,11.892,11.933,11.985,12.049,12.128,12.221,12.333,12.465,12.623,12.812,13.041,13.325,13.692,14.21,15.037,16.31,17.478,17.927,18.0,18.001,18.001,18.002,18.003,18.003,18.003,18.003,18.002,18.002,18.001,18.001,18.001,18.001,18.0,18.0]}};
+const directStats={W80:{fit:'0.230%',ratio:'25.6×',min:'3.90×10¹³ cm⁻³',at:'163.8 nm'},W200:{fit:'0.289%',ratio:'1,525×',min:'6.56×10¹¹ cm⁻³',at:'187.2 nm'}};
 let perfCase='W200';
 function perfInterp(a){const xs=directData[perfCase].x;let i=xs.findIndex(v=>v>=pos);if(i<0)i=xs.length-1;if(i===0)return a[0];const f=(pos-xs[i-1])/(xs[i]-xs[i-1]);return a[i-1]+f*(a[i]-a[i-1])}
+const perfWidth=()=>matchMedia('(min-width:1090px)').matches||matchMedia('(max-width:560px)').matches?425:680;
 function perfChart(title,series,lo,hi,unit,ticks){
- const W=680,H=252,L=56,R=16,T=14,B=36;
+ const W=perfWidth(),H=252,L=56,R=16,T=14,B=36;
  const x=v=>L+(W-L-R)*v/300, y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
  const line=a=>a.map((v,i)=>(i?'L':'M')+x(directData[perfCase].x[i]).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
  const grid=ticks.map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+pal().grid+'" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" fill="'+pal().text+'">'+v+'</text>').join('');
@@ -1150,7 +1287,10 @@ function perfChart(title,series,lo,hi,unit,ticks){
   [0,150,300].map(v=>'<text x="'+x(v)+'" y="'+(H-12)+'" text-anchor="middle" font-size="13" fill="'+pal().text+'">'+v+'</text>').join('')+
   '<text x="'+(W-R)+'" y="'+(H-12)+'" text-anchor="end" font-size="13" fill="'+pal().text+'"></text></svg></figure>';
 }
+$('probeMin').onclick=()=>{pos=parseFloat(directStats[perfCase].at);probe();
+ $('perfResults').scrollIntoView({block:'nearest'})};
 function perfPanel(){
+ if(mode!=='inverse'||invTab!=='direct')return;
  const d=directData[perfCase],st=directStats[perfCase];
  all('#perfToggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===perfCase));
  const eLo=Math.floor(Math.min(...d.eT,...d.eP)/20)*20,eHi=Math.ceil(Math.max(...d.eT,...d.eP)/20)*20;
@@ -1167,28 +1307,38 @@ function perfPanel(){
   : 'Probe x = '+pos+' nm · E: target '+eT.toFixed(2)+' vs reproduced '+eP.toFixed(2)+' kV/cm · doping: true 10^'+nT.toFixed(2)+' vs learned 10^'+nP.toFixed(2)+' cm⁻³ (true/learned = '+ratioText+')';
  all('#perfCharts svg').forEach(svg=>{svg.onpointermove=svg.onclick=e=>{
    if(e.type==='pointermove'&&e.pointerType==='touch')return;
-   const r=svg.getBoundingClientRect(),v=((e.clientX-r.left)/r.width*680-56)/(680-56-16)*300;
+   const r=svg.getBoundingClientRect(),w=svg.viewBox.baseVal.width,v=((e.clientX-r.left)/r.width*w-56)/(w-56-16)*300;
    if(v<-6||v>306)return;
    const next=Math.max(0,Math.min(300,Math.round(v)));
    if(next!==pos){pos=next;probe()}
  }});
  $('perfStats').textContent=cn
-  ? perfCase+'：电场拟合误差 '+st.fit+'（Atlas 网格），中心掺杂最低 '+st.min+'（'+st.at+'），仅为真实值 10¹⁵ cm⁻³ 的 1/'+st.ratio+'。'
-  : perfCase+': field fit error '+st.fit+' (Atlas grid); center doping bottoms at '+st.min+' ('+st.at+'), only 1/'+st.ratio+' of the true 10¹⁵ cm⁻³.';
+  ? perfCase+'：电场拟合误差 '+st.fit+'（Atlas 网格），中央区域掺杂最低 '+st.min+'（'+st.at+'），该处真实值约为反演值的 '+st.ratio+'。'
+  : perfCase+': field fit error '+st.fit+' (Atlas grid); minimum doping in the central region is '+st.min+' ('+st.at+'), where the true doping is about '+st.ratio+' the learned value.';
 }
 all('#perfToggle button').forEach(b=>b.onclick=()=>{perfCase=b.dataset.case;perfPanel()});
 let invTab='aided';
 function applyInvLayout(){
  const direct=mode==='inverse'&&invTab==='direct';
+ document.body.toggleAttribute('data-direct',direct);
+ $('input4').step=direct?'0.1':'1';
+ if(!direct&&pos%1!==0){pos=Math.round(pos);$('input4').value=pos;controls(4)}
+ if(mode==='inverse'){
+   document.querySelector('.headline h1').textContent=t(direct?'offlineTitle':'iTitle');
+   document.title='EBM PINN Lab — '+t(direct?'offlineTitle':'iTitle')+' · Leran Lyu';
+   document.querySelector('.intro p').textContent=t(direct?'offlineSub':'iSub');
+   document.querySelector('.live span').textContent=t(direct?'recordedTag':'live');
+ }
  $('perfResults').hidden=!direct;
  $('charts').hidden=direct;$('mainToolbar').hidden=direct;
 }
 function showInvTab(tab){
+ if(tab==='direct'&&fitState==='running'){stopFit();fitState='stopped';inversePanel()}
  invTab=tab;
  all('#invTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.invtab===tab));
  $('invAided').hidden=tab!=='aided';$('invDirect').hidden=tab!=='direct';
  applyInvLayout();
- if(tab==='direct')perfPanel();else if(profile)paint();
+ if(tab==='direct')perfPanel();else if(profile)paint();probe();
 }
 all('#invTabs button').forEach(b=>b.onclick=()=>showInvTab(b.dataset.invtab));
 function inversePanel(){
@@ -1241,12 +1391,12 @@ $('fit').onclick=runFit;
 $('unknown').onchange=()=>{group=+$('unknown').value;setupFit()};
 all('#starts button').forEach((b,i)=>b.onclick=()=>{start=i;setupFit()});
 all('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
-$('lang').onclick=()=>{cn=!cn;localStorage.setItem('jl-lang',cn?'zh':'en');locale()};
+$('lang').onclick=()=>{cn=!cn;try{localStorage.setItem('jl-lang',cn?'zh':'en')}catch{}locale()};
 $('case').onchange=()=>{
  const i=+$('case').value;
  if($mode('surrogate')){errors=false;loadCase(i)}
  if($mode('forward')){stopPlay();forwardIndex=i;showFrame()}
- if($mode('inverse')){targetIndex=i;setupFit()}
+ if($mode('inverse')&&invTab==='aided'){targetIndex=i;setupFit()}
 };
 $('restore').onclick=reset;
 $('hold').onclick=()=>{
@@ -1270,7 +1420,7 @@ all('.enlarge').forEach((btn,i)=>btn.onclick=()=>{
 $('dismiss').onclick=()=>$('zoom').close();
 $('zoom').onclose=()=>{expanded=0;$('large').replaceChildren()};
 const resize=new ResizeObserver(()=>{if(profile)paint()});
-resize.observe($('charts'));resize.observe($('zoom'));
+resize.observe($('perfResults'));resize.observe($('charts'));resize.observe($('zoom'));
 
 $('guide').onclick=()=>{
  if(playing){stopPlay(true);forwardPanel()}
@@ -1283,11 +1433,12 @@ $('guide').onclick=()=>{
 <p class="formula">E = −∂φ/∂x &nbsp; · &nbsp; vₙ = pₙ / (m* n)<br>Jₙ = −q n vₙ &nbsp; · &nbsp; wₙ = 3 n kᵦ Tₙ / 2</p>
 <h3>如何读对比图</h3>
 <p>下拉框按 W、η⁺ / η⁻、V 排列 12 组 ATLAS 工况。蓝线是 PINN，橙色虚线是参考解。ATLAS 提供电势、电场、电子浓度、电子温度和电流密度，其余三项按项目约定推导。固定曲线后，紫色虚线表示固定的 PINN。自定义输入没有完全匹配的 ATLAS 数据时，仅显示当前预测。只有主动固定基准后才会显示紫色虚线。重新选择 ATLAS 工况可恢复验证。</p>
-<p>拖动时使用 121 个点预览，松开后计算 1,000 个位置。验证时将预测线性插值到 ATLAS 的 303 个节点。各场的相对 L² 误差为 ‖预测 − 参考‖₂ / ‖参考‖₂，平均值按八个场等权计算。误差图展示带量纲的绝对差。比较两次 PINN 时，相同的比值只表示相对变化。CSV 有参考数据时使用参考网格，否则输出 1,000 个预测点，位置为 nm，八个场均采用 SI 单位。</p>
-<h3>头条数字的口径</h3>
-<p>正向最差场 0.46%：W = 80 nm 固定器件、八场中最大相对 L²（W = 200 nm 为 0.55%）。五维代理平均 0.48%：12 个留出 ATLAS 工况 × 8 场等权平均（10 条监督 profile 版；纯物理版 0.70%）。逆反演 0.24%：电场拟合残差量级。以上均为 303 节点离散范数、无 dx 加权，界面附近重复坐标点按节点计数。Jₙ 的负号来自 Jₙ = −q n vₙ 的方向约定，不是数值错误。</p>
-<h3>速度与摊销</h3>
-<p>ATLAS 单例约 145 秒（19 例计时均值）。本页 1,000 点推理在 Node 24、共享云 CPU 上实测约 0.37 秒，单例约快 390 倍；你的浏览器通常更快。代价是一次性训练约 2–3 小时加 10 条监督 profile 的 Atlas 生成时间（约 24 分钟），盈亏平衡在几十个新案例量级。</p>`:`
+<p>拖动时使用 121 个点预览，松开后计算 1,000 个位置。验证时将预测线性插值到 ATLAS 的 303 个节点。各场的相对 L² 误差为 ‖预测 − 参考‖₂ / ‖参考‖₂，平均值按八个场等权计算。误差图展示带量纲的绝对差。比较两次 PINN 时，相同的比值只表示相对变化。</p>
+<h3>验证与实验条件</h3>
+<p>首屏汇总当前纯物理模型在 12 个 ATLAS 验证工况、8 个场上的 96 项相对 L² 误差。单个工况的统计只覆盖该工况的八个场。303 个节点等权，重复坐标按节点计数。Jₙ = −q n vₙ 的负号来自电流方向约定。</p>
+<p>论文中加入 10 条监督剖面的独立实验平均误差为 0.48%。正向回放的最终最大场误差在 W = 80 和 200 nm 时分别为 0.46% 和 0.55%。反演页显示当前求解结果。</p>
+<h3>推理计时</h3>
+<p>本机耗时只计最近一次 1,000 点推理，不含绘图、误差处理或拖动预览。论文计时中 ATLAS 每例平均约 145 秒（19 例），硬件及计算任务不同，不能据此直接计算加速比。</p>`:`
 <h3>Five inputs, eight fields</h3>
 <p>W sets the centered n⁻ region in a 300 nm silicon n⁺–n⁻–n⁺ device. Its edges stay at (300 ± W)/2 nm as bias and doping change. The donor profile has a 2 nm transition. Shading marks the current n⁻ region.</p>
 <p>η⁺ and η⁻ are the base-10 logarithms of donor concentrations in cm⁻³ in the outer and central regions. V sets the bias. Position x is the fifth input. Move across any plot to probe all eight fields at the same position in nm.</p>
@@ -1296,17 +1447,26 @@ $('guide').onclick=()=>{
 <p class="formula">E = −∂φ/∂x &nbsp; · &nbsp; vₙ = pₙ / (m* n)<br>Jₙ = −q n vₙ &nbsp; · &nbsp; wₙ = 3 n kᵦ Tₙ / 2</p>
 <h3>Reading comparisons</h3>
 <p>The 12 ATLAS presets list W, η⁺ / η⁻ and V. Blue shows the PINN prediction. The orange dashed line shows the reference. ATLAS supplies potential, electric field, density, temperature and current density. Velocity, momentum and energy follow the project’s definitions above. Pin a profile to compare changes against that PINN prediction. Without an exact ATLAS match, only the current prediction is shown. A purple dashed line appears only when you explicitly pin a PINN baseline. Selecting an ATLAS case restores validation.</p>
-<p>Dragging previews 121 points. Once settled, the model evaluates 1,000 positions. For validation, predictions are linearly interpolated to 303 ATLAS nodes. Relative L² = ‖prediction − reference‖₂ / ‖reference‖₂. The mean weights each field equally. The error view plots absolute differences in each field’s units. Between PINN runs the ratio measures change only. CSV data use the reference grid when available or all 1,000 prediction points, x in nm and SI units for the eight fields.</p>
-<h3>Headline numbers, with provenance</h3>
-<p>Forward worst field 0.46%: largest relative L² across the eight fields for the W = 80 nm fixed device (0.55% at W = 200 nm). 5D surrogate mean 0.48%: equal-weight average over 12 held-out ATLAS cases × 8 fields (10-profile supervised version; physics-only 0.70%). Inverse 0.24%: electric-field fit residual scale. All use the discrete 303-node norm without dx weighting; duplicated interface coordinates count per node. The negative sign of Jₙ follows the convention Jₙ = −q n vₙ — it is not a numerical error.</p>
-<h3>Speed and amortization</h3>
-<p>Atlas takes ~145 s per case (mean of 19 timed runs). This page evaluates 1,000 points in ~0.37 s measured under Node 24 on a shared cloud CPU — roughly 390× faster per case; your browser is typically quicker. The one-time cost is ~2–3 h of training plus ~24 min of Atlas time for the 10 supervision profiles, so break-even sits at a few dozen new cases.</p>`;
+<p>Dragging previews 121 points. Once settled, the model evaluates 1,000 positions. For validation, predictions are linearly interpolated to 303 ATLAS nodes. Relative L² = ‖prediction − reference‖₂ / ‖reference‖₂. The mean weights each field equally. The error view plots absolute differences in each field’s units. Between PINN runs the ratio measures change only.</p>
+<h3>Validation and study results</h3>
+<p>The overview summarizes 96 relative L² errors from the physics-only model across 12 ATLAS validation cases and eight fields. The individual case summary covers only its eight fields. All 303 nodes have equal weight, including duplicate interface coordinates. The sign of Jₙ follows Jₙ = −q n vₙ.</p>
+<p>A separate experiment using 10 supervised profiles averaged 0.48%. In the forward replay, the final worst-field errors are 0.46% at W = 80 nm and 0.55% at W = 200 nm. The live inverse reports the result of each run.</p>
+<h3>Inference timing</h3>
+<p>The timer measures only the last full 1,000-point inference on your device. It excludes plotting, scoring and drag previews. ATLAS averaged about 145 seconds per case over 19 runs on a different setup. The workloads and hardware differ.</p>`;
  if(mode==='forward')$('notes').querySelector('article').innerHTML=cn?
  '<h3>固定工况正向求解</h3><p>在 300 nm 的 n⁺–n⁻–n⁺ 硅器件上，分别为 W = 80 nm 和 200 nm 单独训练一个 PINN。两组实验均采用 η⁺ = 18、η⁻ = 15、V = 0.50 V 和 Arora 迁移率。网络输入只有位置 x。每个网络有 6 层，每层 48 个 tanh 神经元。</p><h3>训练回放</h3><p>第一个阶段是 3,000 轮 Adam 训练后的结果，此后为四个 L-BFGS 存档。播放只切换已保存的结果，显示的耗时是原实验累计的 L-BFGS 耗时。历史图按对数刻度展示八个场中最大的相对 L² 误差。</p><p>各场的 1,000 点预测按原项目方法线性插值到相同工况的 303 个 ATLAS 网格点。阴影标记 n⁻ 区，虚线为参考值。相对 L² 误差为差值向量二范数与参考向量二范数之比。</p>':
  '<h3>Fixed-device forward solve</h3><p>Two separate networks solve the 300 nm silicon n⁺–n⁻–n⁺ device at W = 80 and 200 nm. Both use η⁺ = 18, η⁻ = 15, V = 0.50 V and Arora mobility. Each network takes only position x and has six hidden layers of 48 tanh units.</p><h3>Training replay</h3><p>The first profile follows 3,000 Adam epochs. Four saved L-BFGS snapshots follow. Playback steps through those records. Elapsed time comes from the original L-BFGS run. The logarithmic history tracks the largest relative L² error across the eight fields.</p><p>All 1,000-point predictions were linearly interpolated to the 303 matching ATLAS coordinates. Shading marks the n⁻ region. Each L² percentage divides the norm of the difference by the reference norm.</p>';
  if(mode==='inverse')$('notes').querySelector('article').innerHTML=cn?
  '<h3>从电场反演器件参数</h3><p>选择一组 ATLAS 目标、待反演的参数和初值。灰色参数保持目标值，蓝色参数从给定初值出发。优化器只使用目标电场 E(x) 的 303 个采样点，其他七个场用于结果检查。表中真值供你核对。</p><p class="formula">min ‖E<sub>PINN</sub> − E<sub>ATLAS</sub>‖₂² / ‖E<sub>ATLAS</sub>‖₂²</p><h3>浏览器实时求解</h3><p>五维代理模型权重保持冻结。为便于现场演示，网页使用带边界的阻尼高斯–牛顿法，在归一化参数空间用有限差分估算雅可比矩阵，最多迭代 20 次。项目原始研究使用 Adam，网页数值来自当前运行。初值取自 W95 实验的三组设置。</p><p>历史图使用对数刻度。阴影标记当前估计的 n⁻ 区。较小的电场误差并不能保证每个参数都恢复准确，可以切换初值检验结果的稳定性。</p><h3>两种逆问题</h3><p><b>① 代理辅助反演（surrogate-aided）</b>——本页实时演示的这种。五维代理冻结作正向模型，只优化标量参数 W、η⁺、η⁻、V 匹配目标 E(x)；原研究用 Adam，网页用阻尼 Gauss–Newton。一到两个未知数恢复准确（η⁻ 误差 −0.065%），四参数联合仅 1/3 起点合格，η⁻ 弱可辨识。</p><p><b>② 性能复现反演（performance reproduction，直接反演）</b>——研究结果，不在本页实时运行。不用代理：EBM PINN 与自由掺杂函数 η_D(x) 联合训练，复现完整目标电场（接触端点已知），即设计性能与目标一致的掺杂分布。电场拟合 0.23–0.29%，中心掺杂却被低估 26–1,525 倍。</p><p>在 Inverse 面板顶部用子页签切换：代理辅助反演页是实时演示，直接反演页在右侧主区域展示离线结果（W80/W200 可切换）。两者结论一致：即使有完整电场加物理约束，参数与掺杂分布仍不唯一——拟合好性能不等于找回真实器件。</p>':
  '<h3>Recover parameters from E(x)</h3><p>Choose a target, the inputs to recover and an initial guess. Gray inputs stay fixed at the target settings. Blue estimates start from the selected guess. The optimizer sees only the 303 ATLAS electric-field values. The other seven fields are cross-checks. The target column lets you check parameter recovery.</p><p class="formula">min ‖E<sub>PINN</sub> − E<sub>ATLAS</sub>‖₂² / ‖E<sub>ATLAS</sub>‖₂²</p><h3>Live browser solve</h3><p>The 5D network stays frozen. This demo runs up to 20 bounded damped Gauss–Newton steps with a finite-difference Jacobian in normalized parameter space. The original study used Adam. The browser computes its own results using the three starting levels from the W95 study.</p><p>The history uses a logarithmic scale. Shading marks the estimated n⁻ region. A small field residual can coexist with uncertain parameters. Try different starting values to test sensitivity.</p><h3>Two kinds of inverse problem</h3><p><b>① Surrogate-aided inverse</b> — the live demo on this page. The frozen 5D surrogate is the forward model; only the scalar parameters W, η⁺, η⁻, V are optimized to match the target E(x). The original study used Adam; this page uses damped Gauss–Newton. One or two unknowns recover accurately (η⁻ within −0.065%), but all four jointly succeeded from only 1 of 3 starts — η⁻ is weakly identifiable.</p><p><b>② Performance-reproduction inverse (direct)</b> — a study result, not run live here. No surrogate: a joint EBM PINN and a free donor function η_D(x) are trained to reproduce the complete target field (contact endpoints known) — designing a doping profile whose performance matches the target. It fits E(x) to 0.23–0.29% yet underestimates the center doping by 26–1,525×.</p><p>Use the sub-tabs at the top of the Inverse panel: the surrogate-aided tab is the live demo, the direct-inverse tab shows the offline result curves in the main panel (switchable W80/W200). Both reach the same conclusion: even the full field plus physics constraints does not uniquely determine the parameters or the doping profile — reproducing the performance is not the same as recovering the device.</p>';
+ if(mode==='inverse'&&invTab==='direct'){
+  const article=$('notes').querySelector('article');
+  article.replaceChildren();
+  for(const key of ['offlineTitle','invPerfBody','perfNote','invConclusion']){
+    const el=document.createElement(key==='offlineTitle'?'h3':'p');
+    el.textContent=t(key);article.append(el);
+  }
+ }
  $('notes').showModal();
 };
 $('view').insertAdjacentHTML('beforebegin','<span class="axis">x (nm)</span>');
